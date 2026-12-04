@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promover · Ciências 7º Ano · Saúde Pública</title>
+<style>
+:root{
+  --paper:#f8f6f2; --paper2:#eeeae2; --ink:#1b2a33; --ink-soft:#52606a;
+  --acc:#d1432f; --acc-soft:#fbe4de; --sky:#2b74b8; --sky-soft:#dfecf8; --leaf:#2f8a4f; --leaf-soft:#e0f2e6;
+  --hl:#ffdc4f; --amber:#b7791f; --red:#c8332b; --green:#1f8a55;
+  --line:#dcd6ca; --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Code",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;
+  background-image:radial-gradient(circle at 12px 12px,rgba(209,67,47,.10) 1.4px,transparent 1.6px);background-size:26px 26px}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 22px 90px}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45% 90%,transparent 90%);color:inherit;padding:0 2px}
+
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:3px double var(--ink);padding-bottom:14px}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.brand small{display:block;color:var(--ink-soft);letter-spacing:.06em;text-transform:none;margin-top:4px}
+.tag{font-family:var(--mono);font-size:12px;border:1.5px solid var(--ink);padding:4px 10px;border-radius:999px;white-space:nowrap;background:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:34px;padding:34px 0 26px;align-items:end}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,64px);line-height:.98;margin:0;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--acc)}
+.hero p{margin:14px 0 0;color:var(--ink-soft);max-width:48ch}
+nav.toc{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:13px}
+nav.toc a{color:var(--ink);text-decoration:none;display:flex;gap:10px;padding:6px 10px;border-left:3px solid var(--line);transition:.2s;background:rgba(255,255,255,.7)}
+nav.toc a span{color:var(--acc);font-weight:700}
+nav.toc a:hover{border-color:var(--acc);background:var(--acc-soft)}
+
+.gold{background:var(--hl);border:2px solid var(--ink);border-radius:10px;padding:22px 24px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-.4deg);margin:8px 0 46px}
+.gold h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 12px}
+.gold ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;counter-reset:g}
+.gold li{counter-increment:g;padding-left:38px;position:relative;font-size:15px}
+.gold li:last-child{grid-column:1 / -1}
+.gold li::before{content:counter(g);position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--hl);display:grid;place-items:center;font-family:var(--mono);font-size:13px}
+
+section.topic{margin:0 0 54px}
+.th{display:flex;align-items:baseline;gap:14px;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:20px;flex-wrap:wrap}
+.th .n{font-family:var(--serif);font-size:54px;line-height:.8;color:var(--acc);font-style:italic}
+.th h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0;line-height:1.1;flex:1;min-width:240px}
+.lead{margin:0 0 16px;max-width:78ch}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.card p{margin:0;font-size:15px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:3px}
+.sub{font-family:var(--serif);font-size:21px;margin:28px 0 12px;font-weight:400}
+.trap{margin-top:16px;padding:14px 18px;border:2px dashed var(--red);border-radius:10px;background:#fff6f3;font-size:15px}
+.trap b{color:var(--red)}
+.quote{font-family:var(--serif);font-style:italic;font-size:21px;border-left:5px solid var(--acc);padding:6px 0 6px 18px;margin:0 0 18px}
+.quote small{display:block;font-family:var(--mono);font-style:normal;font-size:12px;color:var(--ink-soft);margin-top:4px}
+
+.vs{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:stretch}
+.vs .mid{display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:28px;color:var(--acc)}
+.side{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:18px}
+.side .k{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.side h3{margin:2px 0 8px;font-family:var(--serif);font-weight:400;font-size:24px}
+.side p{margin:0;font-size:15px}
+.side .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.side .chips span{font-size:13.5px;padding:3px 10px;border-radius:999px;background:var(--paper2)}
+.side.ind .k{color:var(--sky)} .side.col .k{color:var(--leaf)}
+
+.sus{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:16px;margin-top:18px}
+.susbadge{background:var(--sky);color:#fff;border-radius:10px;padding:18px 20px;border:2px solid var(--ink)}
+.susbadge .big{font-family:var(--serif);font-size:50px;line-height:1}
+.susbadge p{margin:8px 0 0;font-size:15px}
+.princ{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.princ span{background:#fff;color:var(--sky);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.susgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.susgrid div{background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--sky);border-radius:8px;padding:11px 14px;font-size:14.5px}
+.susgrid b{display:block;font-size:15px}
+
+/* spread visual */
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:18px 20px}
+.lvls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.lvls button{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:8px;padding:8px 4px;cursor:pointer;color:var(--ink)}
+.lvls button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.svgbox{position:relative;width:100%;height:clamp(240px,34vh,320px);overflow:hidden;border-radius:10px;background:var(--sky-soft)}
+.svgbox svg{width:100%;height:100%;display:block}
+.info .lab{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.info h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:2px 0 8px}
+.info p{margin:0 0 10px;font-size:15.5px}
+.info .exs{background:var(--paper);border-radius:8px;padding:10px 14px;font-size:14.5px}
+.info .exs b{font-family:var(--mono);font-size:11px;color:var(--ink-soft);display:block;letter-spacing:.06em}
+.meter{display:flex;gap:10px;margin:10px 0 12px;font-family:var(--mono);font-size:12px;flex-wrap:wrap}
+.meter span{border:1.5px solid var(--line);border-radius:999px;padding:2px 10px}
+.meter span b{color:var(--acc)}
+
+/* indicators */
+.inds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.id{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:14px;display:flex;flex-direction:column}
+.id .nn{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--acc);line-height:1}
+.id h4{margin:6px 0 6px;font-size:15px}
+.id .m{font-size:13.5px;color:var(--ink-soft);flex:1}
+.id .w{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:13.5px}
+.org{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.org .card h3{color:var(--sky)}
+
+/* water vs vector */
+.wv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.col-w,.col-v{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.col-w header{background:var(--sky);color:#fff;padding:12px 16px}
+.col-v header{background:var(--acc);color:#fff;padding:12px 16px}
+.wv header h3{margin:0;font-family:var(--serif);font-weight:400;font-size:23px}
+.wv header span{font-family:var(--mono);font-size:11.5px;opacity:.92}
+.wv .row{padding:10px 16px;border-top:1px solid var(--line);font-size:14.5px}
+.wv .row b{display:block;font-size:15px}
+.game{margin-top:16px;background:var(--hl);border:2px solid var(--ink);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+.gword{font-family:var(--serif);font-size:30px;text-align:center;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:14px;transition:.2s}
+.gword.ok{background:#e3f4ea}.gword.no{background:#fde9e5}
+.gbtn{display:grid;gap:8px}
+.gbtn button{font:inherit;font-weight:700;font-size:14px;padding:10px;border-radius:8px;border:2px solid var(--ink);background:#fff;cursor:pointer;color:var(--ink)}
+.gbtn button:hover{background:var(--paper2)}
+.gmsg{font-size:14px;margin-top:8px;min-height:40px}
+.gct{font-family:var(--mono);font-size:12px;color:var(--ink-soft);text-align:center;margin-top:6px}
+
+/* snake */
+.snake{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.do,.dont{border-radius:12px;padding:16px 18px;border:2px solid var(--ink)}
+.do{background:var(--leaf-soft)} .dont{background:#fde9e5}
+.do h4,.dont h4{margin:0 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.do h4{color:var(--leaf)} .dont h4{color:var(--red)}
+.do ul,.dont ul{margin:0;padding-left:18px;font-size:15px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;margin-top:16px;counter-reset:f}
+.five div{padding:14px;border-right:1.5px solid var(--line);counter-increment:f;font-size:14px}
+.five div:last-child{border-right:0}
+.five div::before{content:counter(f);font-family:var(--serif);font-style:italic;font-size:30px;color:var(--acc);display:block;line-height:1;margin-bottom:4px}
+.five b{display:block;font-size:14.5px;margin-bottom:2px}
+
+/* quiz */
+.note{font-size:14px;color:var(--ink-soft);margin:-8px 0 14px}
+.quizbar{position:sticky;top:0;z-index:5;background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:10px 16px;display:flex;gap:18px;align-items:center;margin-bottom:18px;font-family:var(--mono);font-size:13px;flex-wrap:wrap}
+.quizbar .score{font-size:20px;font-weight:700;color:var(--acc)}
+.prog{flex:1;min-width:120px;height:8px;background:var(--paper2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.prog div{height:100%;width:0;background:var(--acc);transition:width .4s}
+.quizbar button{font-family:var(--mono);font-size:12px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.q{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column}
+.q.right{border-color:var(--green)} .q.wrong{border-color:var(--red)}
+.qh{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;margin-bottom:8px}
+.q .st{margin:0 0 10px;font-size:15px}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.opt{text-align:left;font:inherit;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;display:flex;gap:10px;color:var(--ink);transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt .l{font-family:var(--mono);font-weight:700;color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.ok{background:#e3f4ea;border-color:var(--green)} .opt.ok .l{color:var(--green)}
+.opt.no{background:#fde9e5;border-color:var(--red);text-decoration:line-through} .opt.no .l{color:var(--red)}
+.fb{display:none;margin-top:10px;font-size:14px;padding:10px 12px;border-radius:8px;background:var(--paper2)}
+.q.answered .fb{display:block}
+.fb .ref{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:4px}
+
+footer{margin-top:50px;padding-top:14px;border-top:3px double var(--ink);font-family:var(--mono);font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:880px){
+  .hero,.split,.qs,.sus,.spread,.wv,.game,.snake,.org{grid-template-columns:1fr}
+  .vs{grid-template-columns:1fr}.vs .mid{padding:6px 0}
+  .inds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .five{grid-template-columns:1fr}.five div{border-right:0;border-bottom:1.5px solid var(--line)}
+  .gold ol{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+}
+@media (max-width:520px){.inds,.susgrid,.lvls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.reveal{opacity:0;transform:translateY(14px);animation:up .6s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background-image:none;font-size:12.5px}
+  .wrap{padding:0;max-width:none}
+  .quizbar,nav.toc,.game,.spread{display:none}
+  .printtable{display:block !important}
+  .gold{box-shadow:none;transform:none}
+  section.topic,.q,.card,.id,.side,.five,.do,.dont,table{break-inside:avoid}
+  .reveal{opacity:1;transform:none;animation:none}
+  .q .fb{display:block}
+  .q .fb::before{content:"Gabarito: " attr(data-ans) " — ";font-weight:700}
+}
+.printtable{display:none}
+table{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--ink);font-size:14px}
+th{background:var(--ink);color:#fff;text-align:left;font-family:var(--mono);font-size:11px;padding:8px 10px;font-weight:500}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top reveal">
+  <div class="brand">Mentoria Educacional Promover<small>Contato: (85) 99262-1003</small></div>
+  <div class="tag">7º Ano · Fundamental II · Ciências</div>
+</header>
+
+<div class="hero">
+  <div class="reveal" style="animation-delay:.08s">
+    <h1>Saúde Pública, <em>SUS</em> e Doenças</h1>
+    <p>O que é saúde para a OMS, o papel do SUS, a diferença entre surto, endemia, epidemia e pandemia, os indicadores de saúde, as doenças negligenciadas, as doenças ligadas à água e os acidentes com serpentes.</p>
+  </div>
+  <nav class="toc reveal" style="animation-delay:.16s">
+    <a href="#t1"><span>01</span> Saúde, OMS e SUS</a>
+    <a href="#t2"><span>02</span> Surto, Endemia, Epidemia, Pandemia</a>
+    <a href="#t3"><span>03</span> Indicadores de Saúde</a>
+    <a href="#t4"><span>04</span> Água, Vetores e Doenças Negligenciadas</a>
+    <a href="#t5"><span>05</span> Acidentes Ofídicos</a>
+    <a href="#quiz"><span>✎</span> Revisão rápida (10)</a>
+  </nav>
+</div>
+
+<aside class="gold reveal" style="animation-delay:.24s">
+  <h2>Dica de Ouro: o resumo estratégico do conteúdo</h2>
+  <ol>
+    <li><b>OMS × SUS:</b> a OMS coordena a saúde <b>no mundo</b> e emite alertas de pandemia. O SUS é a principal estrutura de saúde pública <b>do Brasil</b>: acesso universal, igualitário e gratuito.</li>
+    <li><b>A escada da doença:</b> surto (local restrito) → endemia (<mark>constante e esperada</mark>) → epidemia (acima do esperado) → pandemia (vários países e continentes).</li>
+    <li><b>Quem cuida dos indicadores?</b> Federal: <b>IBGE</b> e <b>Ministério da Saúde</b>. Estadual e municipal: <b>Secretarias de Saúde</b>.</li>
+    <li><b>Água × vetor:</b> veiculação hídrica = pegou <b>pela água ou esgoto</b> (diarreias, hepatite A, cólera, leptospirose, esquistossomose). Dengue, zika e chikungunya = <b>picada do mosquito</b> que nasce em água parada.</li>
+    <li><b>Doenças negligenciadas e acidentes ofídicos:</b> atingem populações vulneráveis de países de baixa renda por falta de investimento em pesquisa. No Brasil, a <mark>Região Norte</mark> teve a maior taxa de acidentes ofídicos entre 2020 e 2022.</li>
+  </ol>
+</aside>
+
+<!-- 1 -->
+<section class="topic" id="t1">
+  <div class="th"><span class="n">1</span><h2>A Ciência a serviço da sociedade: Saúde, OMS e SUS</h2></div>
+  <p class="quote">“Saúde não é apenas a ausência de doenças, mas um estado de completo bem-estar físico, mental e social.”<small>Organização Mundial da Saúde (OMS), agência da ONU criada em 1948</small></p>
+  <div class="vs">
+    <div class="side ind"><span class="k">cada pessoa cuida de si</span><h3>Saúde individual</h3><p>Cuidados pessoais do dia a dia.</p><div class="chips"><span>alimentação equilibrada</span><span>higiene corporal</span><span>vacinação em dia</span><span>atividade física</span><span>sono adequado</span></div></div>
+    <div class="mid">+</div>
+    <div class="side col"><span class="k">Estado e sociedade cuidam de todos</span><h3>Saúde coletiva (pública)</h3><p>Ações planejadas para proteger toda a população.</p><div class="chips"><span>saneamento básico</span><span>campanhas de vacinação</span><span>controle de vetores</span><span>vigilância sanitária</span><span>atendimento hospitalar</span></div></div>
+  </div>
+
+  <div class="sus">
+    <div class="susbadge"><span style="font-family:var(--mono);font-size:12px;letter-spacing:.08em">SISTEMA ÚNICO DE SAÚDE</span><div class="big">SUS</div><p>Criado pela <b>Constituição Federal de 1988</b>. É a principal estrutura de saúde pública do Brasil e um dos maiores sistemas públicos gratuitos do mundo.</p><div class="princ"><span>Universal</span><span>Igualitário</span><span>Gratuito</span></div></div>
+    <div class="susgrid">
+      <div><b>Atendimento gratuito</b>Médico, odontológico, ambulatorial e hospitalar, do posto de saúde aos transplantes e tratamentos de alta complexidade.</div>
+      <div><b>Prevenção e vacinas</b>Programa Nacional de Imunizações (<b>PNI</b>), que distribui vacinas gratuitamente.</div>
+      <div><b>Vigilância epidemiológica</b>Monitora doenças e surtos em todo o território nacional, o tempo todo.</div>
+      <div><b>Órgãos e sangue</b>Coordena a doação e o transplante de órgãos e a rede de hemocentros.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="t2">
+  <div class="th"><span class="n">2</span><h2>Doenças: quando viram uma ameaça global?</h2></div>
+  <p class="lead">Os epidemiologistas classificam a propagação das doenças para medir a <b>gravidade</b>, o <b>alcance geográfico</b> e a <b>velocidade de contágio</b>. Assim, o SUS e a OMS podem agir rápido com bloqueio vacinal, contenção ou quarentena.</p>
+  <div class="spread">
+    <div>
+      <div class="lvls" id="lvls">
+        <button data-i="0" aria-pressed="true">Surto</button>
+        <button data-i="1">Endemia</button>
+        <button data-i="2">Epidemia</button>
+        <button data-i="3">Pandemia</button>
+      </div>
+      <div class="svgbox"><svg id="svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"></svg></div>
+    </div>
+    <div class="info" id="info"></div>
+  </div>
+  <div class="printtable">
+    <table><thead><tr><th>Classificação</th><th>Definição</th><th>Exemplos</th></tr></thead><tbody id="ptb"></tbody></table>
+  </div>
+  <div class="trap"><b>Pegadinha clássica:</b> endemia <b>não</b> quer dizer “muitos casos”. Quer dizer casos <b>constantes e esperados</b> numa região, como a malária no Norte do Brasil. Se os casos <b>disparam acima do esperado</b>, aí é epidemia.</div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="t3">
+  <div class="th"><span class="n">3</span><h2>Indicadores de Saúde e Qualidade de Vida</h2></div>
+  <p class="lead">Indicadores são <b>dados estatísticos</b> que mostram o retrato real da saúde da população. Eles ajudam os governos a descobrir onde faltam hospitais, vacinas ou saneamento básico.</p>
+  <div class="inds">
+    <div class="id"><span class="nn">1</span><h4>Demográficos</h4><span class="m">Taxa de natalidade, expectativa de vida, faixa etária.</span><span class="w">Mostra o crescimento e o envelhecimento da população.</span></div>
+    <div class="id"><span class="nn">2</span><h4>Socioeconômicos</h4><span class="m">Escolaridade, água tratada, rede de esgoto, renda.</span><span class="w">Revela desigualdades que facilitam o surgimento de doenças.</span></div>
+    <div class="id"><span class="nn">3</span><h4>Mortalidade</h4><span class="m">Mortalidade infantil e materna, causas de óbito.</span><span class="w">Avalia a qualidade do pré-natal, dos partos e do atendimento.</span></div>
+    <div class="id"><span class="nn">4</span><h4>Morbidade e fatores de risco</h4><span class="m">Nº de doentes (incidência); tabagismo, sedentarismo, obesidade.</span><span class="w">Previne doenças crônicas e controla surtos antes que virem epidemias.</span></div>
+    <div class="id"><span class="nn">5</span><h4>Qualidade de vida</h4><span class="m">Renda, educação, moradia, segurança, lazer, relações sociais.</span><span class="w">Avalia o bem-estar integral: físico, mental e social.</span></div>
+  </div>
+  <div class="org">
+    <div class="card"><h3>Esfera federal</h3><p><b>IBGE</b> (Instituto Brasileiro de Geografia e Estatística), que faz os censos populacionais, e <b>Ministério da Saúde</b>, com o sistema <b>DataSUS</b>.</p></div>
+    <div class="card"><h3>Esferas estadual e municipal</h3><p><b>Secretarias Estaduais e Municipais de Saúde</b>: registram notificações de doenças, aplicam vacinas e administram postos e hospitais locais.</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="t4">
+  <div class="th"><span class="n">4</span><h2>Doenças Negligenciadas, Veiculação Hídrica e Vetores</h2></div>
+  <div class="card" style="margin-bottom:16px;border:2px solid var(--ink)"><h3>Doenças Tropicais Negligenciadas (DTNs)</h3><p>Doenças infecciosas e parasitárias que afetam principalmente <b>países de baixa renda</b> e populações vulneráveis, que vivem sem saneamento básico ou acesso fácil a hospitais. São “negligenciadas” por causa da <mark>falta de investimento em pesquisa</mark> de novos remédios e vacinas.<br><b>Exemplos:</b> doença de Chagas, leishmaniose, hanseníase, esquistossomose e acidentes ofídicos.</p></div>
+  <div class="wv">
+    <div class="col-w"><header><span>ingestão ou contato com água / esgoto contaminados</span><h3>Veiculação hídrica</h3></header>
+      <div class="row"><b>Diarreias infecciosas</b>Causadas por bactérias, vírus ou protozoários.</div>
+      <div class="row"><b>Hepatite A</b>Vírus transmitido por água ou alimentos contaminados.</div>
+      <div class="row"><b>Cólera</b>Bactéria <i>Vibrio cholerae</i>; causa desidratação grave.</div>
+      <div class="row"><b>Leptospirose</b>Bactéria <i>Leptospira</i>, na urina de ratos misturada à água de enchentes.</div>
+      <div class="row"><b>Esquistossomose</b>Verme <i>Schistosoma mansoni</i>; ciclo na água com caramujos de água doce.</div>
+    </div>
+    <div class="col-v"><header><span>picada do mosquito que nasce em água parada</span><h3>Vetores ligados à água</h3></header>
+      <div class="row"><b>Dengue, zika e chikungunya</b>Transmitidas pela picada da <b>fêmea do <i>Aedes aegypti</i></b>.</div>
+      <div class="row"><b>Por que “ligadas à água”?</b>O mosquito deposita seus ovos em recipientes com <b>água parada</b>: pneus, vasos, garrafas, caixas-d’água abertas.</div>
+      <div class="row" style="background:#fff6f3"><b style="color:var(--red)">Atenção</b>Ninguém pega dengue <b>bebendo</b> água contaminada. A água parada só serve de berçário para o mosquito.</div>
+    </div>
+  </div>
+  <div class="game">
+    <div><div class="gword" id="gw"></div><div class="gct" id="gct"></div></div>
+    <div>
+      <div style="font-family:var(--serif);font-size:20px;margin-bottom:8px">Jogo: como essa doença é transmitida?</div>
+      <div class="gbtn" id="gbtn"><button data-c="h">Pela água ou esgoto contaminados</button><button data-c="v">Pela picada do mosquito</button></div>
+      <div class="gmsg" id="gmsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="t5">
+  <div class="th"><span class="n">5</span><h2>Acidentes Ofídicos: um problema de saúde pública</h2></div>
+  <p class="lead">São <b>envenenamentos por picadas de serpentes peçonhentas</b>, como jararaca, cascavel, surucucu e coral-verdadeira. A OMS os reconhece como <b>doença tropical negligenciada</b>. Entre 2020 e 2022, a <mark>Região Norte</mark> teve a maior taxa de acidentes ofídicos do Brasil.</p>
+  <div class="five">
+    <div><b>Gravidade</b>Risco de necrose, hemorragias, insuficiência renal e morte.</div>
+    <div><b>Populações vulneráveis</b>Agricultores, ribeirinhos, indígenas e trabalhadores florestais.</div>
+    <div><b>Prevenção e tratamento</b>Botas de cano alto e perneiras; soro antiofídico rápido no hospital.</div>
+    <div><b>Desafios logísticos</b>Grandes distâncias pelos rios da Amazônia; o soro exige refrigeração constante.</div>
+    <div><b>Pesquisa</b>Modernizar a produção de soros antivenenos.</div>
+  </div>
+  <div class="snake">
+    <div class="do"><h4>✔ O que fazer</h4><ul><li>Usar botas de cano alto ou perneiras no campo e na mata.</li><li>Levar a vítima <b>o mais rápido possível</b> ao hospital para receber o soro antiofídico.</li></ul></div>
+    <div class="dont"><h4>✘ Nunca fazer</h4><ul><li>Fazer <b>torniquete</b> (amarrar o membro).</li><li><b>Cortar</b> o local da picada.</li></ul></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="topic" id="quiz">
+  <div class="th"><span class="n">✎</span><h2>Revisão rápida: confira se você aprendeu</h2></div>
+  <p class="note">O material teórico não traz questões. Estas 10 foram criadas a partir do próprio conteúdo da página, para fixar os pontos principais.</p>
+  <div class="quizbar">
+    <span>Acertos <span class="score" id="score">0</span>/<span id="answered">0</span></span>
+    <div class="prog"><div id="bar"></div></div>
+    <button id="reset">Recomeçar</button>
+  </div>
+  <div class="qs" id="qs"></div>
+</section>
+
+<footer>
+  <span>Mentoria Educacional Promover · Ciências 7º Ano · Saúde Pública</span>
+  <span>Aluno(a): ______________________ Turma: ______</span>
+</footer>
+</div>
+
+<script>
+/* spread visual */
+const LV=[
+ {n:"Surto",lab:"local restrito",d:"Aumento <b>repentino e inesperado</b> de casos numa área muito restrita e específica: um bairro, uma escola, um hospital ou um quartel.",e:"Intoxicação alimentar ou diarreia numa escola após consumo de água contaminada; catapora numa creche.",m:["alcance: <b>um local</b>","casos: <b>inesperados</b>"]},
+ {n:"Endemia",lab:"constante e esperada",d:"Doença que ocorre de forma <b>constante e esperada</b> numa região ou época do ano, com número previsível de casos, sem se espalhar descontroladamente.",e:"Febre amarela na Amazônia; malária no Norte do Brasil; doença de Chagas e esquistossomose em áreas rurais.",m:["alcance: <b>uma região</b>","casos: <b>previsíveis</b>"]},
+ {n:"Epidemia",lab:"acima do esperado",d:"Crescimento <b>brusco e muito acima do esperado</b> no número de casos, atingindo ao mesmo tempo várias regiões de um município, estado ou país.",e:"Dengue em vários estados no verão; zika no Brasil (2015–2016); ebola na África Ocidental (2014).",m:["alcance: <b>cidades, estado, país</b>","casos: <b>disparam</b>"]},
+ {n:"Pandemia",lab:"ameaça global",d:"Quando uma epidemia <b>ultrapassa fronteiras</b> e se espalha rapidamente por <b>vários países e continentes</b> ao mesmo tempo.",e:"Covid-19 (2020–2023, vírus SARS-CoV-2); Gripe Espanhola (1918–1919); H1N1 (2009); Peste Negra (século XIV).",m:["alcance: <b>vários continentes</b>","casos: <b>descontrolados</b>"]}
+];
+const svg=document.getElementById("svg"),info=document.getElementById("info");
+let seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+function dots(cx,cy,r,n,col){let s="";for(let i=0;i<n;i++){const a=rnd()*Math.PI*2,d=Math.sqrt(rnd())*r;s+=`<circle cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d).toFixed(1)}" r="3.4" fill="${col}"/>`;}return s;}
+function draw(i){seed=7;const R="#d1432f";let s="";
+ const land=`<path d="M40 70 Q90 30 150 60 T210 90 Q190 150 140 170 T60 160 Q30 120 40 70Z" fill="#cfe3c9" stroke="#1b2a33" stroke-width="2"/>
+ <path d="M240 60 Q300 40 350 70 T370 140 Q330 170 290 150 T240 110Z" fill="#cfe3c9" stroke="#1b2a33" stroke-width="2"/>
+ <path d="M110 200 Q170 190 200 220 T190 275 Q150 290 120 265 T110 200Z" fill="#cfe3c9" stroke="#1b2a33" stroke-width="2"/>
+ <path d="M270 190 Q320 180 345 210 T330 260 Q295 270 275 245 T270 190Z" fill="#cfe3c9" stroke="#1b2a33" stroke-width="2"/>`;
+ s+=land;
+ if(i===0){s+=`<circle cx="110" cy="110" r="16" fill="none" stroke="${R}" stroke-width="2" stroke-dasharray="4 3"/>`+dots(110,110,12,9,R)+`<text x="132" y="96" font-family="Consolas,monospace" font-size="12" fill="#1b2a33">uma escola</text>`;}
+ if(i===1){s+=`<ellipse cx="120" cy="115" rx="55" ry="35" fill="rgba(209,67,47,.12)" stroke="${R}" stroke-width="2" stroke-dasharray="4 3"/>`+dots(120,115,40,14,R)+`<text x="70" y="70" font-family="Consolas,monospace" font-size="12" fill="#1b2a33">região · casos estáveis</text>`;}
+ if(i===2){s+=`<path d="M40 70 Q90 30 150 60 T210 90 Q190 150 140 170 T60 160 Q30 120 40 70Z" fill="rgba(209,67,47,.18)"/>`+dots(125,110,62,60,R)+`<text x="48" y="190" font-family="Consolas,monospace" font-size="12" fill="#1b2a33">um país inteiro</text>`;}
+ if(i===3){s+=[[125,110,62,50],[305,105,52,40],[155,240,38,22],[305,228,32,18]].map(c=>dots(...c,R)).join("")+`<g fill="none" stroke="${R}" stroke-width="1.8" stroke-dasharray="5 4"><path d="M190 95 Q225 60 260 90"/><path d="M150 170 Q160 190 160 205"/><path d="M300 150 Q305 170 305 195"/><path d="M200 230 Q240 215 275 225"/></g><text x="130" y="22" font-family="Consolas,monospace" font-size="12" fill="#1b2a33">vários continentes</text>`;}
+ svg.innerHTML=s;
+ const L=LV[i];info.innerHTML=`<span class="lab">${L.lab}</span><h3>${L.n}</h3><div class="meter">${L.m.map(x=>`<span>${x}</span>`).join("")}</div><p>${L.d}</p><div class="exs"><b>EXEMPLOS REAIS</b>${L.e}</div>`;
+ document.querySelectorAll("#lvls button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));}
+document.getElementById("lvls").onclick=e=>{const b=e.target.closest("button");if(b)draw(+b.dataset.i);};
+draw(0);
+document.getElementById("ptb").innerHTML=LV.map(l=>`<tr><td><b>${l.n}</b></td><td>${l.d}</td><td>${l.e}</td></tr>`).join("");
+
+/* water vs vector game */
+const D=[["Dengue","v","picada da fêmea do Aedes aegypti"],["Cólera","h","bactéria Vibrio cholerae na água contaminada"],["Zika","v","picada do Aedes aegypti"],["Leptospirose","h","urina de rato misturada à água de enchentes"],["Hepatite A","h","vírus em água ou alimentos contaminados"],["Chikungunya","v","picada do Aedes aegypti"],["Esquistossomose","h","verme cujo ciclo envolve caramujos de água doce"],["Diarreia infecciosa","h","bactérias, vírus ou protozoários na água"]];
+let go=[...D].sort(()=>Math.random()-.5),gi=0,gh=0,gl=false;
+const gw=document.getElementById("gw"),gm=document.getElementById("gmsg"),gc=document.getElementById("gct");
+function gs(){if(gi>=go.length){gw.textContent=gh+"/"+go.length;gw.className="gword ok";gm.innerHTML="Fim! <a href='#' id='ag'>Jogar de novo</a>";gc.textContent="";
+ document.getElementById("ag").onclick=e=>{e.preventDefault();go.sort(()=>Math.random()-.5);gi=0;gh=0;gs();};return;}
+ gw.textContent=go[gi][0];gw.className="gword";gm.textContent="";gc.textContent=`doença ${gi+1} de ${go.length} · acertos: ${gh}`;gl=false;}
+document.getElementById("gbtn").onclick=e=>{const b=e.target.closest("button");if(!b||gl||gi>=go.length)return;gl=true;const [n,c,w]=go[gi];
+ const ok=b.dataset.c===c;if(ok)gh++;gw.className="gword "+(ok?"ok":"no");
+ gm.innerHTML=`<b style="color:var(--${ok?"green":"red"})">${ok?"Isso!":"Quase."}</b> ${n}: ${c==="h"?"veiculação hídrica":"vetor"}, por ${w}.`;
+ setTimeout(()=>{gi++;gs();},1600);};
+gs();
+
+/* quiz */
+const Q=[
+{st:"Para a Organização Mundial da Saúde (OMS), ter saúde significa:",o:["apenas não estar doente no momento.","um estado de completo bem-estar físico, mental e social.","ter acesso a hospitais particulares.","estar com todas as vacinas em dia."],a:1,c:"Para a OMS, saúde não é só ausência de doença: é bem-estar físico, mental e social.",t:"Tópico 1"},
+{st:"Qual destas ações faz parte da <b>saúde coletiva</b> (saúde pública), e não apenas da saúde individual?",o:["Escovar os dentes depois das refeições.","Dormir oito horas por noite.","Construir rede de coleta de esgoto num bairro.","Fazer caminhada três vezes por semana."],a:2,c:"Saneamento básico é uma ação planejada pelo Estado para proteger toda a população: saúde coletiva.",t:"Tópico 1"},
+{st:"O SUS (Sistema Único de Saúde) foi criado pela Constituição Federal de 1988 e tem como princípios o acesso:",o:["universal, igualitário e gratuito.","restrito a quem tem carteira assinada.","pago, mas com desconto para estudantes.","exclusivo para crianças e idosos."],a:0,c:"O SUS garante acesso universal, igualitário e gratuito a todos os cidadãos.",t:"Tópico 1"},
+{st:"A malária ocorre de forma constante e esperada na Região Norte do Brasil, com número previsível de casos. Essa situação é chamada de:",o:["surto.","endemia.","epidemia.","pandemia."],a:1,c:"Casos constantes e esperados numa região = endemia.",t:"Tópico 2"},
+{st:"Após um almoço com água contaminada, vários alunos de <b>uma única escola</b> tiveram diarreia ao mesmo tempo. Isso é um exemplo de:",o:["pandemia.","endemia.","surto.","epidemia."],a:2,c:"Aumento repentino de casos num local restrito (uma escola) = surto.",t:"Tópico 2"},
+{st:"A Covid-19 (2020–2023) foi classificada como pandemia porque:",o:["atingiu apenas uma cidade da China.","se espalhou por vários países e continentes ao mesmo tempo.","teve número de casos constante e previsível.","ficou restrita a hospitais e quartéis."],a:1,c:"Pandemia é a epidemia que ultrapassa fronteiras e atinge vários continentes simultaneamente.",t:"Tópico 2"},
+{st:"A <b>taxa de mortalidade infantil</b> é um indicador muito usado porque ajuda a avaliar:",o:["o número de turistas no país.","a qualidade do pré-natal, dos partos e do atendimento médico.","a quantidade de carros por habitante.","o preço dos alimentos no mercado."],a:1,c:"Indicadores de mortalidade avaliam a qualidade do pré-natal, dos partos e do atendimento médico.",t:"Tópico 3"},
+{st:"No Brasil, o órgão federal que realiza os <b>censos populacionais</b> e fornece dados para os indicadores é:",o:["a OMS.","a Secretaria Municipal de Saúde.","o IBGE.","o hemocentro."],a:2,c:"O IBGE (Instituto Brasileiro de Geografia e Estatística) realiza os censos, na esfera federal.",t:"Tópico 3"},
+{st:"Assinale a doença que <b>não</b> é de veiculação hídrica, pois é transmitida pela picada de um mosquito:",o:["Cólera.","Hepatite A.","Leptospirose.","Dengue."],a:3,c:"A dengue é transmitida pela picada da fêmea do Aedes aegypti. A água parada só serve para os ovos do mosquito.",t:"Tópico 4"},
+{st:"Uma pessoa foi picada por uma jararaca na zona rural. A atitude <b>correta</b> é:",o:["fazer um torniquete acima da picada.","cortar o local para tirar o veneno.","levar a vítima rapidamente ao hospital para receber o soro antiofídico.","esperar alguns dias para ver se os sintomas passam."],a:2,c:"O tratamento é o soro antiofídico aplicado rápido no hospital. Nunca fazer torniquete nem cortar o local.",t:"Tópico 5"}
+];
+const L="ABCD",box=document.getElementById("qs");let state={};
+function render(){box.innerHTML=Q.map((q,i)=>`<article class="q" data-i="${i}"><div class="qh"><b>Questão ${i+1}</b><span>${q.t}</span></div><div class="st">${q.st}</div>
+ <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`).join("")}</div>
+ <div class="fb" data-ans="(${L[q.a]})"><span class="msg"></span> ${q.c}<span class="ref">Base teórica: ${q.t}</span></div></article>`).join("");}
+function update(){const a=Object.keys(state).length,ok=Object.values(state).filter(Boolean).length;
+ document.getElementById("score").textContent=ok;document.getElementById("answered").textContent=a;document.getElementById("bar").style.width=(a/Q.length*100)+"%";}
+box.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const card=b.closest(".q"),i=+card.dataset.i,j=+b.dataset.j,q=Q[i];if(i in state)return;
+ state[i]=j===q.a;card.classList.add("answered",state[i]?"right":"wrong");
+ card.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add("ok");else if(k===j)x.classList.add("no");});
+ card.querySelector(".msg").innerHTML=state[i]?"<b style='color:var(--green)'>Isso! </b>":`<b style='color:var(--red)'>Resposta: (${L[q.a]}). </b>`;update();});
+document.getElementById("reset").onclick=()=>{state={};render();update();};
+render();update();
+</script>
+</body>
+</html>
