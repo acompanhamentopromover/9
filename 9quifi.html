@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promover · Química 9º Ano · Funções Inorgânicas</title>
+<style>
+:root{
+  --paper:#f7f8f4; --paper2:#eceee6; --ink:#13233a; --ink-soft:#4d5a6c;
+  --acc:#c2185b; --acc-soft:#fbe3ee; --teal:#0e7c86; --teal-soft:#dcf1f2; --hl:#ffe14d;
+  --red:#c8332b; --green:#1f8a55; --amber:#b7791f; --blue:#2457c5;
+  --line:#d8dccf; --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Code",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;
+  background-image:linear-gradient(rgba(14,124,134,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(14,124,134,.07) 1px,transparent 1px);background-size:24px 24px;}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 22px 90px}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45% 90%,transparent 90%);color:inherit;padding:0 2px}
+.f{font-family:var(--mono);font-size:.93em;white-space:nowrap}
+
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:3px double var(--ink);padding-bottom:14px}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.brand small{display:block;color:var(--ink-soft);letter-spacing:.06em;text-transform:none;margin-top:4px}
+.tag{font-family:var(--mono);font-size:12px;border:1.5px solid var(--ink);padding:4px 10px;border-radius:999px;white-space:nowrap;background:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:34px;padding:34px 0 26px;align-items:end}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,64px);line-height:.98;margin:0;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--acc)}
+.hero p{margin:14px 0 0;color:var(--ink-soft);max-width:48ch}
+nav.toc{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:13px}
+nav.toc a{color:var(--ink);text-decoration:none;display:flex;gap:10px;padding:6px 10px;border-left:3px solid var(--line);transition:.2s;background:rgba(255,255,255,.7)}
+nav.toc a span{color:var(--acc);font-weight:700}
+nav.toc a:hover{border-color:var(--acc);background:var(--acc-soft)}
+
+/* gold: flowchart */
+.gold{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:22px 24px;box-shadow:6px 6px 0 var(--ink);margin:8px 0 46px}
+.gold h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 4px}
+.gold .hint{font-size:14px;color:var(--ink-soft);margin:0 0 16px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fs{border:2px solid var(--ink);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.fs .qn{padding:12px 14px;font-size:14.5px;flex:1;background:var(--paper)}
+.fs .qn b{font-family:var(--mono);font-size:11px;color:var(--ink-soft);display:block;letter-spacing:.06em}
+.fs .ans{padding:10px 14px;color:#fff;font-family:var(--serif);font-size:22px;display:flex;justify-content:space-between;align-items:baseline}
+.fs .ans small{font-family:var(--mono);font-size:11.5px;opacity:.9}
+.fs.o .ans{background:var(--teal)} .fs.a .ans{background:var(--red)} .fs.b .ans{background:var(--blue)} .fs.s .ans{background:var(--amber)}
+.game{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:center;background:var(--hl);border:2px solid var(--ink);border-radius:8px;padding:16px 18px}
+.formula{font-family:var(--mono);font-size:40px;text-align:center;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:12px;transition:.2s}
+.formula.ok{background:#e3f4ea}.formula.no{background:#fde9e5}
+.gbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gbtns button{font:inherit;font-weight:700;font-size:14px;padding:10px 6px;border-radius:8px;border:2px solid var(--ink);background:#fff;cursor:pointer;color:var(--ink)}
+.gbtns button:hover{background:var(--paper2)}
+.gmsg{font-size:14px;margin-top:8px;min-height:42px}
+.gct{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+
+section.topic{margin:0 0 54px}
+.th{display:flex;align-items:baseline;gap:14px;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:20px;flex-wrap:wrap}
+.th .n{font-family:var(--serif);font-size:54px;line-height:.8;color:var(--acc);font-style:italic}
+.th h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0;line-height:1.1;flex:1;min-width:240px}
+.th .badge{font-family:var(--mono);font-size:13px;padding:3px 10px;border-radius:999px;color:#fff}
+.lead{margin:0 0 16px;max-width:78ch}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.card p{margin:0;font-size:15px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:3px}
+.sub{font-family:var(--serif);font-size:21px;margin:28px 0 12px;font-weight:400}
+.trap{margin-top:16px;padding:14px 18px;border:2px dashed var(--red);border-radius:8px;background:#fff6f3;font-size:15px}
+.trap b{color:var(--red)}
+
+table{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--ink);font-size:15px}
+th{background:var(--ink);color:#fff;text-align:left;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;font-weight:500}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td.s{font-weight:700} td.w{color:var(--red);font-weight:700} td.m{color:var(--amber);font-weight:700}
+.tw{overflow-x:auto}
+
+/* pH lab */
+.ph{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:20px 22px}
+.ph h3{margin:0;font-family:var(--serif);font-weight:400;font-size:24px}
+.ph .hint{margin:2px 0 16px;font-size:14px;color:var(--ink-soft)}
+.scale{height:26px;border-radius:999px;border:2px solid var(--ink);background:linear-gradient(90deg,#e0262a,#f2662a,#f7a72b,#f5d42b,#c4d92e,#6fc23f,#2fa44a,#2a9a7c,#2a8aa8,#2f6bc2,#3d4fb8,#4a3aa8,#5a2c96,#4b1f7a);position:relative}
+input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--ink);cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:2px}
+.readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:16px 0}
+.big{font-family:var(--serif);font-size:56px;line-height:1;min-width:130px}
+.big small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+.subst{font-size:15px}
+.subst b{font-family:var(--serif);font-size:19px;font-weight:400}
+.ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tube{text-align:center;font-size:13px}
+.tube .glass{height:86px;width:44px;margin:0 auto 8px;border:2px solid var(--ink);border-top:0;border-radius:0 0 22px 22px;position:relative;background:#fff;overflow:hidden}
+.tube .liq{position:absolute;left:0;right:0;bottom:0;height:70%;transition:background .4s}
+.tube b{display:block;font-size:13.5px}
+.tube span{color:var(--ink-soft)}
+.phmini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.phmini div{border-radius:8px;padding:10px 12px;font-size:14px;border:1.5px solid var(--line);background:var(--paper)}
+.phmini b{font-family:var(--mono);font-size:12px;display:block}
+
+/* salts */
+.swap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sw{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:14px 16px;text-align:center}
+.sw .from,.sw .to{font-family:var(--serif);font-size:26px}
+.sw .from{color:var(--red)} .sw .to{color:var(--teal)}
+.sw .arr{font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
+.sw p{margin:8px 0 0;font-size:14px}
+.mnem{margin:14px 0 0;text-align:center;font-family:var(--serif);font-style:italic;font-size:21px;background:var(--hl);border:2px solid var(--ink);border-radius:8px;padding:12px}
+.mnem small{display:block;font-family:var(--mono);font-style:normal;font-size:12px;margin-top:4px}
+.eq{font-family:var(--mono);font-size:18px;text-align:center;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:14px;margin-bottom:16px}
+.eq em{font-style:normal;color:var(--acc);font-weight:700}
+.daily{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.daily .card .fx{font-family:var(--mono);font-size:22px;color:var(--ink)}
+
+/* oxides */
+.ox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.oc{background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.oc header{padding:10px 14px;color:#fff}
+.oc header h4{margin:0;font-family:var(--serif);font-weight:400;font-size:20px}
+.oc header span{font-family:var(--mono);font-size:11px;opacity:.9}
+.oc .b{padding:12px 14px;font-size:14px}
+.oc .rx{font-family:var(--mono);font-size:13px;background:var(--paper2);border-radius:6px;padding:6px 8px;margin:8px 0;text-align:center}
+.oc.bas header{background:var(--blue)} .oc.aci header{background:var(--red)} .oc.neu header{background:#6b7280} .oc.anf header{background:var(--teal)}
+
+/* quiz */
+.quizbar{position:sticky;top:0;z-index:5;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:10px 16px;display:flex;gap:18px;align-items:center;margin-bottom:18px;font-family:var(--mono);font-size:13px;flex-wrap:wrap}
+.quizbar .score{font-size:20px;font-weight:700;color:var(--acc)}
+.prog{flex:1;min-width:120px;height:8px;background:var(--paper2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.prog div{height:100%;width:0;background:var(--acc);transition:width .4s}
+.quizbar button{font-family:var(--mono);font-size:12px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filter{display:flex;gap:6px}
+.filter button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.q{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column}
+.q.right{border-color:var(--green)} .q.wrong{border-color:var(--red)}
+.qh{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;margin-bottom:8px}
+.qh .lv{padding:1px 8px;border-radius:99px;border:1px solid currentColor}
+.lv.f{color:var(--green)} .lv.m{color:var(--amber)} .lv.d{color:var(--red)}
+.q .st{margin:0 0 10px;font-size:15px}
+.q .st ul{margin:6px 0 0;padding-left:18px}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.opt{text-align:left;font:inherit;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer;display:flex;gap:10px;color:var(--ink);transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt .l{font-family:var(--mono);font-weight:700;color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.ok{background:#e3f4ea;border-color:var(--green)} .opt.ok .l{color:var(--green)}
+.opt.no{background:#fde9e5;border-color:var(--red);text-decoration:line-through} .opt.no .l{color:var(--red)}
+.fb{display:none;margin-top:10px;font-size:14px;padding:10px 12px;border-radius:6px;background:var(--paper2)}
+.q.answered .fb{display:block}
+.fb .ref{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:4px}
+.q.hidden{display:none}
+
+footer{margin-top:50px;padding-top:14px;border-top:3px double var(--ink);font-family:var(--mono);font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:860px){
+  .hero,.split,.qs,.game,.readout{grid-template-columns:1fr}
+  .flow,.ox,.daily,.ind{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols,.swap,.phmini{grid-template-columns:1fr}
+}
+@media (max-width:520px){.flow,.ox,.daily,.gbtns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.reveal{opacity:0;transform:translateY(14px);animation:up .6s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background-image:none;font-size:12.5px}
+  .wrap{padding:0;max-width:none}
+  .quizbar,nav.toc,.game,.gold .hint,input[type=range],.ph .hint,.readout,.ind{display:none}
+  .gold{box-shadow:none}
+  section.topic,.q,.card,.oc,.sw,.ph,table,.fs{break-inside:avoid}
+  .reveal{opacity:1;transform:none;animation:none}
+  .q .fb{display:block}
+  .q .fb::before{content:"Gabarito: " attr(data-ans) " — ";font-weight:700}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top reveal">
+  <div class="brand">Mentoria Educacional Promover<small>Contato: (85) 99262-1003</small></div>
+  <div class="tag">9º Ano · Fundamental II · Química</div>
+</header>
+
+<div class="hero">
+  <div class="reveal" style="animation-delay:.08s">
+    <h1>As 4 <em>Funções Inorgânicas</em></h1>
+    <p>Ácidos, bases, sais e óxidos: como reconhecer cada um pela fórmula, a escala de pH e os indicadores, a neutralização, a nomenclatura e o que aparece no dia a dia. Revise, treine nos laboratórios e depois resolva as 18 questões.</p>
+  </div>
+  <nav class="toc reveal" style="animation-delay:.16s">
+    <a href="#t1"><span>01</span> Ácidos</a>
+    <a href="#t2"><span>02</span> Bases, pH e Indicadores</a>
+    <a href="#t3"><span>03</span> Sais e Neutralização</a>
+    <a href="#t4"><span>04</span> Óxidos</a>
+    <a href="#t5"><span>05</span> Quadro-Resumo</a>
+    <a href="#quiz"><span>✎</span> Questões (18)</a>
+  </nav>
+</div>
+
+<aside class="gold reveal" style="animation-delay:.24s">
+  <h2>Dica de Ouro: identifique qualquer função em 5 segundos</h2>
+  <p class="hint">Olhe para a fórmula e faça as perguntas nesta ordem.</p>
+  <div class="flow">
+    <div class="fs o"><div class="qn"><b>PERGUNTA 1</b>Tem só <b>2 elementos</b> e o último é o <b>oxigênio (O)</b>?</div><div class="ans">Óxido <small>CO₂ · CaO · H₂O</small></div></div>
+    <div class="fs a"><div class="qn"><b>PERGUNTA 2</b>Começa com <b>hidrogênio (H)</b> na frente? (exceto H₂O e H₂O₂)</div><div class="ans">Ácido <small>HCl · H₂SO₄</small></div></div>
+    <div class="fs b"><div class="qn"><b>PERGUNTA 3</b>Termina com <b>hidroxila (OH)</b> ligada a um metal ou ao NH₄⁺?</div><div class="ans">Base <small>NaOH · NH₄OH</small></div></div>
+    <div class="fs s"><div class="qn"><b>PERGUNTA 4</b>É iônico, <b>não começa com H, não termina com OH</b> e não é óxido?</div><div class="ans">Sal <small>NaCl · CaCO₃</small></div></div>
+  </div>
+  <div class="game">
+    <div><div class="formula" id="fx"></div><div class="gct" id="gct" style="text-align:center;margin-top:6px"></div></div>
+    <div>
+      <div style="font-family:var(--serif);font-size:20px;margin-bottom:8px">Jogo relâmpago: qual é a função?</div>
+      <div class="gbtns" id="gbtns"><button data-c="o">Óxido</button><button data-c="a">Ácido</button><button data-c="b">Base</button><button data-c="s">Sal</button></div>
+      <div class="gmsg" id="gmsg"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- 1 -->
+<section class="topic" id="t1">
+  <div class="th"><span class="n">1</span><h2>Ácidos</h2><span class="badge" style="background:var(--red)">liberam H⁺</span></div>
+  <p class="lead"><b>Teoria de Arrhenius:</b> ácidos são compostos <b>moleculares</b> que, em água, sofrem <mark>ionização</mark> e liberam como <b>único cátion o íon H⁺</b> (ou H₃O⁺). Têm sabor azedo, conduzem eletricidade em água (são eletrólitos) e corroem metais.</p>
+  <div class="cols">
+    <div class="card"><h3>Presença de oxigênio</h3><ul><li><b>Hidrácidos</b> (sem O): <span class="f">HCl, HBr, H₂S, HCN</span></li><li><b>Oxiácidos</b> (com O): <span class="f">H₂SO₄, HNO₃, H₃PO₄, H₂CO₃</span></li></ul></div>
+    <div class="card"><h3>Nº de H ionizáveis</h3><ul><li><b>Monoácido</b>, 1 H⁺: <span class="f">HCl</span></li><li><b>Diácido</b>, 2 H⁺: <span class="f">H₂SO₄</span></li><li><b>Triácido</b>, 3 H⁺: <span class="f">H₃PO₄</span></li></ul></div>
+    <div class="card"><h3>Nomenclatura</h3><ul><li>Hidrácido: ácido + elemento + <b>ídrico</b> (<span class="f">HCl</span> = ácido clorídrico)</li><li><span class="f">H₂SO₄</span> sulfúrico · <span class="f">HNO₃</span> nítrico · <span class="f">H₃PO₄</span> fosfórico · <span class="f">H₂CO₃</span> carbônico</li></ul></div>
+  </div>
+
+  <h3 class="sub">Força dos ácidos: a conta que cai na prova</h3>
+  <div class="split">
+    <div class="card"><h3>Hidrácidos</h3><p>Só <b>HCl, HBr e HI</b> são fortes. O <b>HF é moderado</b>. Todos os outros (H₂S, HCN...) são <b>fracos</b>.</p></div>
+    <div class="card"><h3>Oxiácidos: (nº de O) − (nº de H)</h3><p><b>≥ 2</b> → forte · <b>= 1</b> → moderado · <b>= 0</b> → fraco. <b style="color:var(--red)">Exceção:</b> <span class="f">H₂CO₃</span> é fraco e instável, mesmo dando 1.</p></div>
+  </div>
+  <div class="tw" style="margin-top:14px">
+  <table>
+    <thead><tr><th>Ácido</th><th>Conta (O − H)</th><th>Força</th></tr></thead>
+    <tbody>
+      <tr><td class="f">H₂SO₄</td><td>4 − 2 = 2</td><td class="s" style="color:var(--green)">Forte</td></tr>
+      <tr><td class="f">HNO₃</td><td>3 − 1 = 2</td><td class="s" style="color:var(--green)">Forte</td></tr>
+      <tr><td class="f">H₃PO₄</td><td>4 − 3 = 1</td><td class="m">Moderado</td></tr>
+      <tr><td class="f">HClO</td><td>1 − 1 = 0</td><td class="w">Fraco</td></tr>
+      <tr><td class="f">H₂CO₃</td><td>3 − 2 = 1, mas é exceção</td><td class="w">Fraco e instável</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="t2">
+  <div class="th"><span class="n">2</span><h2>Bases, Escala de pH e Indicadores</h2><span class="badge" style="background:var(--blue)">liberam OH⁻</span></div>
+  <p class="lead"><b>Bases (hidróxidos)</b> são compostos <b>iônicos</b> (exceto o NH₄OH, que é molecular) que, em água, sofrem <mark>dissociação iônica</mark> e liberam o ânion <b>hidroxila (OH⁻)</b>. Têm sabor adstringente (“amarram a boca”) e conduzem eletricidade em solução.</p>
+  <div class="split">
+    <div class="card"><h3>Força das bases</h3><ul><li><b>Fortes:</b> metais alcalinos (família 1A: <span class="f">LiOH, NaOH, KOH</span>) e alcalinoterrosos (<span class="f">Ca(OH)₂, Ba(OH)₂</span>)</li><li><b>Fracas:</b> as demais, como <span class="f">Mg(OH)₂, Al(OH)₃, NH₄OH</span></li></ul></div>
+    <div class="card"><h3>Nomenclatura</h3><p><b>Hidróxido de + nome do metal.</b></p><ul><li><span class="f">NaOH</span> → hidróxido de sódio (soda cáustica)</li><li><span class="f">Mg(OH)₂</span> → hidróxido de magnésio (leite de magnésia)</li></ul></div>
+  </div>
+
+  <div class="ph" style="margin-top:18px">
+    <h3>Laboratório de pH e indicadores</h3>
+    <p class="hint">Arraste o controle e veja a cor de cada indicador no tubo de ensaio.</p>
+    <div class="scale"></div>
+    <input type="range" id="phr" min="0" max="14" step="0.5" value="3">
+    <div class="ticks"><span>0</span><span>2</span><span>4</span><span>6</span><span>7</span><span>8</span><span>10</span><span>12</span><span>14</span></div>
+    <div class="readout">
+      <div class="big" id="phv"></div>
+      <div class="subst" id="phs"></div>
+    </div>
+    <div class="ind" id="ind"></div>
+    <div class="phmini">
+      <div><b style="color:var(--red)">pH &lt; 7 · ÁCIDO</b>[H⁺] &gt; [OH⁻]</div>
+      <div><b>pH = 7 · NEUTRO</b>[H⁺] = [OH⁻]</div>
+      <div><b style="color:var(--blue)">pH &gt; 7 · BÁSICO</b>[OH⁻] &gt; [H⁺]</div>
+    </div>
+  </div>
+  <div class="tw" style="margin-top:14px">
+  <table>
+    <thead><tr><th>Indicador</th><th>Meio ácido (pH &lt; 7)</th><th>Meio básico (pH &gt; 7)</th></tr></thead>
+    <tbody>
+      <tr><td class="s">Fenolftaleína</td><td>Incolor</td><td>Rosa intenso / carmim</td></tr>
+      <tr><td class="s">Papel de tornassol</td><td>Vermelho</td><td>Azul</td></tr>
+      <tr><td class="s">Azul de bromotimol</td><td>Amarelo (verde no neutro)</td><td>Azul</td></tr>
+      <tr><td class="s">Extrato de repolho roxo</td><td>Vermelho / rosa (roxo no neutro)</td><td>Verde / amarelo</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="t3">
+  <div class="th"><span class="n">3</span><h2>Sais e Reação de Neutralização</h2><span class="badge" style="background:var(--amber)">cátion ≠ H⁺ · ânion ≠ OH⁻</span></div>
+  <p class="lead"><b>Sais</b> são compostos iônicos que, em água, sofrem dissociação e liberam pelo menos <b>um cátion diferente de H⁺</b> e <b>um ânion diferente de OH⁻</b>. Têm sabor salgado e conduzem corrente elétrica quando dissolvidos em água ou fundidos.</p>
+  <div class="eq"><em>Ácido + Base → Sal + Água</em><br>HCl + NaOH → NaCl + H₂O</div>
+
+  <h3 class="sub">Nomenclatura: nome do ânion + de + nome do cátion</h3>
+  <div class="swap">
+    <div class="sw"><div class="from">-ídrico</div><div class="arr">vira ↓</div><div class="to">-eto</div><p>ácido clorídrico (HCl) → <b>cloreto</b> de sódio (NaCl)</p></div>
+    <div class="sw"><div class="from">-ico</div><div class="arr">vira ↓</div><div class="to">-ato</div><p>ácido sulfúrico (H₂SO₄) → <b>sulfato</b> de cálcio (CaSO₄) · nítrico → <b>nitrato</b> · carbônico → <b>carbonato</b></p></div>
+    <div class="sw"><div class="from">-oso</div><div class="arr">vira ↓</div><div class="to">-ito</div><p>ácido nitroso (HNO₂) → <b>nitrito</b> de sódio (NaNO₂)</p></div>
+  </div>
+  <div class="mnem">“Mosquito teimoso, te mato te pico, te meto no vidrico!”<small>oso → ito · ico → ato · ídrico → eto</small></div>
+
+  <h3 class="sub">Sais importantes no dia a dia</h3>
+  <div class="daily">
+    <div class="card"><div class="fx">NaCl</div><h3 style="margin-top:6px">Cloreto de sódio</h3><p>Sal de cozinha e soro fisiológico.</p></div>
+    <div class="card"><div class="fx">NaHCO₃</div><h3 style="margin-top:6px">Bicarbonato de sódio</h3><p>Antiácido estomacal, fermento químico e extintores.</p></div>
+    <div class="card"><div class="fx">CaCO₃</div><h3 style="margin-top:6px">Carbonato de cálcio</h3><p>Mármore, calcário, giz e corretor da acidez do solo.</p></div>
+    <div class="card"><div class="fx">NaClO</div><h3 style="margin-top:6px">Hipoclorito de sódio</h3><p>Água sanitária.</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="t4">
+  <div class="th"><span class="n">4</span><h2>Óxidos</h2><span class="badge" style="background:var(--teal)">2 elementos, O à direita</span></div>
+  <p class="lead">Óxidos são compostos <b>binários</b> (só dois elementos) em que o <b>oxigênio é o elemento mais eletronegativo</b>, aparecendo sempre à direita na fórmula.</p>
+  <div class="ox">
+    <div class="oc bas"><header><span>metal + O · iônico</span><h4>Óxido básico</h4></header><div class="b">Com água, forma uma <b>base</b>. Neutraliza ácidos.<div class="rx">CaO + H₂O → Ca(OH)₂</div>CaO (cal virgem), Fe₂O₃ (ferrugem), MgO</div></div>
+    <div class="oc aci"><header><span>ametal + O · covalente</span><h4>Óxido ácido (anidrido)</h4></header><div class="b">Com água, forma um <b>ácido</b>.<div class="rx">CO₂ + H₂O → H₂CO₃</div>CO₂ (efeito estufa); SO₂, SO₃ e NO₂ (<b>chuva ácida</b>)</div></div>
+    <div class="oc neu"><header><span>não reage</span><h4>Óxido neutro</h4></header><div class="b">Não reage com água, ácidos nem bases. <b>São só três:</b><div class="rx">CO · NO · N₂O</div>CO = monóxido de carbono, gás tóxico da queima incompleta</div></div>
+    <div class="oc anf"><header><span>comportamento duplo</span><h4>Óxido anfótero</h4></header><div class="b">Age como <b>ácido diante de base forte</b> e como <b>básico diante de ácido forte</b>.<div class="rx">Al₂O₃ · ZnO</div>Al₂O₃ (bauxita), ZnO (pomadas)</div></div>
+  </div>
+  <div class="split" style="margin-top:16px">
+    <div class="card"><h3>Nomenclatura</h3><ul><li><b>Ametais (moleculares):</b> prefixos mono-, di-, tri-, tetra- + óxido de + elemento. <span class="f">CO₂</span> = dióxido de carbono; <span class="f">SO₃</span> = trióxido de enxofre.</li><li><b>Metais (iônicos):</b> óxido de + metal. <span class="f">CaO</span> = óxido de cálcio.</li></ul></div>
+    <div class="trap" style="margin-top:0"><b>Pegadinhas:</b> o <span class="f">OF₂</span> <b>não é óxido</b>, porque o flúor é mais eletronegativo que o oxigênio. Já a <span class="f">H₂O</span> <b>é óxido</b>, mesmo começando com H: tem só 2 elementos e o O fica no fim.</div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="t5">
+  <div class="th"><span class="n">5</span><h2>Quadro-Resumo para revisar antes da prova</h2></div>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Função</th><th>Na água</th><th>Propriedades</th><th>Exemplos</th></tr></thead>
+    <tbody>
+      <tr><td class="s" style="color:var(--red)">Ácido</td><td>Ioniza e libera H⁺</td><td>Sabor azedo; pH &lt; 7; conduz corrente elétrica</td><td class="f">HCl, H₂SO₄, HNO₃, H₂CO₃</td></tr>
+      <tr><td class="s" style="color:var(--blue)">Base</td><td>Dissocia e libera OH⁻</td><td>Sabor adstringente; pH &gt; 7; conduz eletricidade</td><td class="f">NaOH, Ca(OH)₂, Mg(OH)₂, NH₄OH</td></tr>
+      <tr><td class="s" style="color:var(--amber)">Sal</td><td>Cátion ≠ H⁺ e ânion ≠ OH⁻</td><td>Sabor salgado; formado por ácido + base; sólido cristalino</td><td class="f">NaCl, NaHCO₃, CaCO₃, NaClO</td></tr>
+      <tr><td class="s" style="color:var(--teal)">Óxido</td><td>Composto binário com O</td><td>Metálico → básico; ametálico → ácido</td><td class="f">CO₂, CaO, Fe₂O₃, SO₂, CO, H₂O</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="topic" id="quiz">
+  <div class="th"><span class="n">✎</span><h2>Questões: teste o que você revisou</h2></div>
+  <div class="quizbar">
+    <span>Acertos <span class="score" id="score">0</span>/<span id="answered">0</span></span>
+    <div class="prog"><div id="bar"></div></div>
+    <div class="filter" id="filter">
+      <button data-f="all" aria-pressed="true">Todas</button>
+      <button data-f="f">Fácil</button>
+      <button data-f="m">Médio</button>
+      <button data-f="d">Difícil</button>
+    </div>
+    <button id="reset">Recomeçar</button>
+  </div>
+  <div class="qs" id="qs"></div>
+</section>
+
+<footer>
+  <span>Mentoria Educacional Promover · Química 9º Ano · Funções Inorgânicas</span>
+  <span>Aluno(a): ______________________ Turma: ______</span>
+</footer>
+</div>
+
+<script>
+/* identify game */
+const G=[["CO₂","o","2 elementos, O no fim"],["HCl","a","começa com H"],["NaOH","b","termina com OH ligado a metal"],["NaCl","s","iônico, sem H na frente e sem OH"],["H₂SO₄","a","começa com H"],["Ca(OH)₂","b","termina com OH"],["CaCO₃","s","tem 3 elementos, não é óxido, sem H e sem OH"],["Fe₂O₃","o","2 elementos, O no fim"],["H₂O","o","pegadinha: 2 elementos e O no fim, então é óxido"],["NH₄OH","b","OH ligado ao amônio (NH₄⁺)"],["NaHCO₃","s","não começa com H nem termina com OH"],["HNO₃","a","começa com H"],["SO₃","o","2 elementos, O no fim"],["Mg(OH)₂","b","termina com OH"],["NaClO","s","3 elementos, não é óxido, sem H e sem OH"],["CaO","o","2 elementos, O no fim"]];
+const GN={o:"óxido",a:"ácido",b:"base",s:"sal"};
+let go=[...G].sort(()=>Math.random()-.5),gi=0,gh=0,gl=false;
+const fx=document.getElementById("fx"),gm=document.getElementById("gmsg"),gc=document.getElementById("gct");
+function gShow(){if(gi>=go.length){fx.textContent=gh+"/"+go.length;fx.className="formula ok";gm.innerHTML="Fim da rodada! <a href='#' id='gag'>Jogar de novo</a>";gc.textContent="";
+  document.getElementById("gag").onclick=e=>{e.preventDefault();go.sort(()=>Math.random()-.5);gi=0;gh=0;gShow();};return;}
+  fx.textContent=go[gi][0];fx.className="formula";gm.textContent="";gc.textContent=`fórmula ${gi+1} de ${go.length} · acertos: ${gh}`;gl=false;}
+document.getElementById("gbtns").onclick=e=>{const b=e.target.closest("button");if(!b||gl||gi>=go.length)return;gl=true;const [f,c,w]=go[gi];
+  if(b.dataset.c===c){gh++;fx.className="formula ok";gm.innerHTML=`<b style="color:var(--green)">Isso!</b> ${f} é ${GN[c]}: ${w}.`;}
+  else{fx.className="formula no";gm.innerHTML=`<b style="color:var(--red)">Quase.</b> ${f} é ${GN[c]}: ${w}.`;}
+  setTimeout(()=>{gi++;gShow();},1600);};
+gShow();
+
+/* pH lab */
+const S=[[0,"Ácido de bateria"],[2,"Suco de limão"],[3,"Vinagre"],[4.5,"Solo ácido demais para a lavoura"],[5,"Café"],[7,"Água destilada"],[8.5,"Bicarbonato de sódio em água"],[10,"Leite de magnésia / sabão"],[12,"Água sanitária"],[14,"Soda cáustica (NaOH)"]];
+const phr=document.getElementById("phr"),phv=document.getElementById("phv"),phs=document.getElementById("phs"),ind=document.getElementById("ind");
+function near(p){return S.reduce((a,b)=>Math.abs(b[0]-p)<Math.abs(a[0]-p)?b:a);}
+function ph(){const p=+phr.value,z=p<7?"a":p>7?"b":"n";
+  const lab={a:["Ácido","var(--red)"],n:["Neutro","var(--ink)"],b:["Básico","var(--blue)"]}[z];
+  phv.innerHTML=`pH ${String(p).replace(".",",")}<small style="color:${lab[1]}">${lab[0]}</small>`;
+  const n=near(p);phs.innerHTML=`Exemplo próximo: <b>${n[1]}</b> (pH ≈ ${String(n[0]).replace(".",",")})<br><span style="color:var(--ink-soft)">${z==="a"?"Predomina H⁺ no meio.":z==="b"?"Predomina OH⁻ no meio.":"H⁺ e OH⁻ em quantidades iguais."}</span>`;
+  const I=[["Fenolftaleína",{a:["#ffffff","incolor"],n:["#ffffff","incolor"],b:["#d6247a","rosa intenso"]}],
+           ["Tornassol",{a:["#d9342b","vermelho"],n:["#8a5aa8","roxo"],b:["#2f62c4","azul"]}],
+           ["Azul de bromotimol",{a:["#f2d12e","amarelo"],n:["#5fae46","verde"],b:["#2f62c4","azul"]}],
+           ["Repolho roxo",{a:["#e0457a","vermelho/rosa"],n:["#7b4aa0","roxo"],b:["#8fc23f","verde/amarelo"]}]];
+  ind.innerHTML=I.map(([nm,c])=>`<div class="tube"><div class="glass"><div class="liq" style="background:${c[z][0]}"></div></div><b>${nm}</b><span>${c[z][1]}</span></div>`).join("");}
+phr.oninput=ph;ph();
+
+/* quiz */
+const Q=[
+{lv:"f",st:"Segundo a teoria de Arrhenius, os ácidos são substâncias que, em solução aquosa, sofrem ionização e liberam como único cátion o íon:",o:["hidroxila (OH⁻).","hidrogênio (H⁺).","sódio (Na⁺).","cloreto (Cl⁻)."],a:1,c:"Ácidos de Arrhenius se ionizam em água liberando exclusivamente o cátion H⁺.",t:"Tópico 1"},
+{lv:"f",st:"Assinale a alternativa em que <b>todas</b> as substâncias pertencem à função inorgânica base (hidróxido):",o:["HCl, HNO₃ e H₂SO₄.","NaCl, CaCO₃ e KNO₃.","NaOH, Ca(OH)₂ e Mg(OH)₂.","CO₂, CaO e SO₂."],a:2,c:"NaOH, Ca(OH)₂ e Mg(OH)₂ são compostos iônicos que terminam com a hidroxila (OH⁻): todos bases.",t:"Dica de Ouro e Tópico 2"},
+{lv:"f",st:"Os óxidos são compostos binários nos quais o oxigênio é o elemento mais eletronegativo. Identifique a alternativa que contém <b>apenas óxidos</b>:",o:["CO₂, CaO e Fe₂O₃.","NaOH, H₂O e HCl.","CaCO₃, NaCl e SO₃.","H₂SO₄, CO e KOH."],a:0,c:"CO₂, CaO e Fe₂O₃ têm apenas dois elementos, com o oxigênio à direita: todos óxidos.",t:"Dica de Ouro e Tópico 4"},
+{lv:"f",st:"O cloreto de sódio (NaCl), principal componente do sal de cozinha, e o carbonato de cálcio (CaCO₃), presente no mármore e no calcário, pertencem à função:",o:["ácido.","base.","óxido.","sal."],a:3,c:"NaCl e CaCO₃ são iônicos, com cátion diferente de H⁺ e ânion diferente de OH⁻: sais.",t:"Tópico 3"},
+{lv:"f",st:"Uma solução aquosa medida a 25 °C apresentou pH = 11,5. Ao adicionarmos gotas do indicador <b>fenolftaleína</b>, ela adquirirá coloração <b>rosa intenso</b>, comprovando que o meio é:",o:["fortemente ácido.","rigorosamente neutro.","básico ou alcalino.","livre de qualquer íon."],a:2,c:"O pH 11,5 (maior que 7) e a cor rosa da fenolftaleína confirmam meio básico.",t:"Tópico 2"},
+{lv:"f",st:"Relacione cada fórmula à sua função:<ul><li>(1) H₂SO₄ (2) Al(OH)₃ (3) NaHCO₃ (4) SO₃</li><li>( ) Óxido ( ) Ácido ( ) Sal ( ) Base</li></ul>A sequência correta, da esquerda para a direita, é:",o:["4 − 1 − 3 − 2.","1 − 4 − 2 − 3.","4 − 3 − 1 − 2.","2 − 1 − 3 − 4."],a:0,c:"SO₃ = óxido (4); H₂SO₄ = ácido (1); NaHCO₃ = sal (3); Al(OH)₃ = base (2).",t:"Quadro-Resumo"},
+{lv:"m",st:"Quando sentimos azia (excesso de ácido clorídrico, HCl, no estômago), ingerimos leite de magnésia (Mg(OH)₂). A reação que ocorre no estômago denomina-se <b>neutralização</b> e produz:",o:["um óxido básico e gás hidrogênio inflamável.","cloreto de magnésio (MgCl₂, um sal) e água (H₂O).","ácido sulfúrico concentrado e gás oxigênio puro.","hidróxido de sódio e gás carbônico dissolvido."],a:1,c:"Ácido + base sempre forma sal + água: 2 HCl + Mg(OH)₂ → MgCl₂ + 2 H₂O.",t:"Tópico 3"},
+{lv:"m",st:"Aplicando a regra de nomenclatura dos sais (“-ídrico vira -eto; -ico vira -ato”), qual é o nome do sal CaSO₄, derivado da reação entre o ácido sulfúrico (H₂SO₄) e o hidróxido de cálcio (Ca(OH)₂)?",o:["Sulfeto de cálcio.","Sulfito de cálcio.","Sulfato de cálcio.","Cloreto de cálcio."],a:2,c:"Sulfúrico termina em -ico, que vira -ato: sulfato (SO₄²⁻). O sal é sulfato de cálcio.",t:"Tópico 3"},
+{lv:"m",st:"A queima de combustíveis fósseis libera dióxido de enxofre (SO₂) e dióxido de nitrogênio (NO₂). Ao reagirem com a água das nuvens, formam ácidos fortes que causam a <b>chuva ácida</b>. Por isso, SO₂ e NO₂ são classificados como:",o:["óxidos básicos.","óxidos ácidos (anidridos).","sais neutros solúveis.","bases fortes metálicas."],a:1,c:"São óxidos de ametais que formam ácidos com a água (H₂SO₃, H₂SO₄, HNO₃): óxidos ácidos.",t:"Tópico 4"},
+{lv:"m",st:"O <b>óxido de cálcio (CaO)</b>, a cal virgem, é muito usado na construção civil e na agricultura. Misturado com água (CaO + H₂O → Ca(OH)₂), produz a cal hidratada, que é uma base. Logo, o CaO é um:",o:["óxido ácido.","óxido neutro.","óxido básico.","hidrácido forte."],a:2,c:"Óxidos de metais que formam bases com a água são óxidos básicos.",t:"Tópico 4"},
+{lv:"m",st:"Três tubos de ensaio contêm suco de limão (I), água destilada (II) e solução de soda cáustica (III). Com o <b>papel de tornassol</b>, as cores observadas em I, II e III serão, respectivamente:",o:["vermelho, roxo/inalterado e azul.","azul, verde e vermelho.","amarelo, incolor e rosa.","verde, azul e vermelho."],a:0,c:"Tornassol: vermelho no ácido (limão), inalterado/roxo no neutro (água) e azul no básico (soda cáustica).",t:"Tópico 2"},
+{lv:"m",st:"A queima incompleta de combustíveis em locais fechados libera <b>monóxido de carbono (CO)</b>, gás incolor, inodoro e letal, que não reage com água, ácidos nem bases. O CO é um:",o:["óxido ácido.","óxido básico.","óxido neutro.","óxido anfótero."],a:2,c:"CO, NO e N₂O são os três óxidos que não reagem com água, ácidos nem bases: óxidos neutros.",t:"Tópico 4"},
+{lv:"d",st:"Usando a regra da força dos oxiácidos (nº de O − nº de H) e a tabela dos hidrácidos, assinale a alternativa que apresenta <b>apenas ácidos fortes</b>:",o:["HClO, H₂CO₃ e H₂S.","HCl, H₂SO₄ e HNO₃.","H₃PO₄, HF e HCN.","H₂CO₃, H₃BO₃ e HClO."],a:1,c:"HCl é hidrácido forte; H₂SO₄ (4 − 2 = 2) e HNO₃ (3 − 1 = 2) são oxiácidos fortes. As outras opções têm ácidos fracos ou moderados.",t:"Tópico 1"},
+{lv:"d",st:"Num experimento de condutividade elétrica com uma lâmpada ligada a dois eletrodos, a lâmpada <b>acende com brilho intenso</b> quando os eletrodos são mergulhados em:",o:["água destilada pura e óleo vegetal.","solução aquosa de HCl e solução aquosa de NaOH.","açúcar (sacarose) sólido e álcool etílico anidro.","gasolina pura e gás oxigênio seco."],a:1,c:"Ácidos e bases fortes em água liberam muitos íons livres (H⁺, Cl⁻, Na⁺, OH⁻) e conduzem bem a corrente.",t:"Tópicos 1 e 2"},
+{lv:"d",st:"Para obter o sal <b>nitrato de potássio (KNO₃)</b>, usado em fertilizantes e na pólvora, por uma reação de neutralização total, devemos reagir:",o:["ácido nítrico (HNO₃) com hidróxido de potássio (KOH).","ácido clorídrico (HCl) com hidróxido de sódio (NaOH).","ácido sulfúrico (H₂SO₄) com hidróxido de cálcio (Ca(OH)₂).","ácido carbônico (H₂CO₃) com hidróxido de magnésio (Mg(OH)₂)."],a:0,c:"O K⁺ vem da base KOH e o NO₃⁻ do ácido nítrico: HNO₃ + KOH → KNO₃ + H₂O.",t:"Tópico 3"},
+{lv:"d",st:"O <b>óxido de alumínio (Al₂O₃)</b>, extraído da bauxita, e o <b>óxido de zinco (ZnO)</b> reagem tanto com ácidos fortes (como óxidos básicos) quanto com bases fortes (como óxidos ácidos). Esses compostos são chamados de:",o:["óxidos neutros.","óxidos anfóteros.","peróxidos instáveis.","sais hidratados."],a:1,c:"Óxidos que reagem tanto com ácidos quanto com bases são anfóteros.",t:"Tópico 4"},
+{lv:"d",st:"Um agricultor constatou que o solo de sua lavoura está ácido demais (pH = 4,5). Para elevar o pH até a faixa ideal (perto de 6,5), ele deve aplicar substâncias de caráter básico ou que neutralizem ácidos, como:",o:["ácido sulfúrico (H₂SO₄) e dióxido de enxofre (SO₂).","calcário (CaCO₃) e cal hidratada (Ca(OH)₂).","ácido nítrico (HNO₃) e ácido clorídrico (HCl).","vinagre diluído (ácido acético) e gás carbônico (CO₂)."],a:1,c:"Na calagem, usam-se substâncias de caráter básico, como o calcário (CaCO₃) e a cal hidratada (Ca(OH)₂).",t:"Tópicos 2, 3 e 4"},
+{lv:"d",st:"Observe quatro produtos domésticos:<ul><li>I. Vinagre (pH ≈ 3,0)</li><li>II. Água sanitária (pH ≈ 12,0)</li><li>III. Sal de cozinha (NaCl)</li><li>IV. Gás do refrigerante (CO₂)</li></ul>Assinale a alternativa que identifica corretamente, de I a IV, a função ou o caráter predominante de cada item:",o:["I: ácido; II: base; III: sal; IV: óxido.","I: base; II: ácido; III: óxido; IV: sal.","I: sal; II: óxido; III: ácido; IV: base.","I: óxido; II: sal; III: base; IV: ácido."],a:0,c:"Vinagre (pH 3) tem caráter ácido; a água sanitária (pH 12) tem caráter básico; NaCl é sal; CO₂ é óxido. Atenção: o princípio ativo da água sanitária, o NaClO, é um sal. O pH 12 indica o caráter básico da solução.",t:"Quadro-Resumo"}
+];
+const L="ABCD",lvName={f:"Fácil",m:"Médio",d:"Difícil"},box=document.getElementById("qs");
+let state={},cur="all";
+function render(){box.innerHTML=Q.map((q,i)=>`<article class="q" data-i="${i}" data-lv="${q.lv}">
+  <div class="qh"><b>Questão ${i+1}</b><span class="lv ${q.lv}">${lvName[q.lv]}</span></div>
+  <div class="st">${q.st}</div>
+  <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`).join("")}</div>
+  <div class="fb" data-ans="(${L[q.a]})"><span class="msg"></span> ${q.c}<span class="ref">Base teórica: ${q.t}</span></div></article>`).join("");}
+function update(){const a=Object.keys(state).length,ok=Object.values(state).filter(Boolean).length;
+  document.getElementById("score").textContent=ok;document.getElementById("answered").textContent=a;
+  document.getElementById("bar").style.width=(a/Q.length*100)+"%";}
+box.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;
+  const card=b.closest(".q"),i=+card.dataset.i,j=+b.dataset.j,q=Q[i];if(i in state)return;
+  state[i]=j===q.a;card.classList.add("answered",state[i]?"right":"wrong");
+  card.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add("ok");else if(k===j)x.classList.add("no");});
+  card.querySelector(".msg").innerHTML=state[i]?"<b style='color:var(--green)'>Isso! </b>":`<b style='color:var(--red)'>Resposta: (${L[q.a]}). </b>`;update();});
+function applyFilter(f){cur=f;document.querySelectorAll(".q").forEach(c=>c.classList.toggle("hidden",f!=="all"&&c.dataset.lv!==f));
+  document.querySelectorAll("#filter button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));}
+document.getElementById("filter").onclick=e=>{const b=e.target.closest("button");if(b)applyFilter(b.dataset.f);};
+document.getElementById("reset").onclick=()=>{state={};render();applyFilter(cur);update();};
+render();update();
+</script>
+</body>
+</html>
